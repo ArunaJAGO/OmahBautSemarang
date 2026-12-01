@@ -625,11 +625,14 @@
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button (Fixed Bottom-Right) -->
-    <aside class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
+    <!-- Floating WhatsApp Button (Fixed Bottom-Right, disembunyikan saat di Beranda) -->
+    <aside id="lg-floating-wa"
+           class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+           aria-hidden="true">
         <a href="https://wa.me/6281367954763?text=Halo%20Admin%20Omah%20Baut%20Semarang,%20saya%20mau%20tanya%20stok%20dan%20harga%20material." 
            target="_blank" 
            rel="noopener noreferrer" 
+           tabindex="-1"
            class="lg-glass-wa lg-shine group flex items-center text-white pl-4 pr-5 py-3 rounded-full"
            aria-label="Hubungi Omah Baut Semarang via WhatsApp">
             <!-- Pulsing WA Icon -->
@@ -749,10 +752,31 @@
                 window.addEventListener('load', window.lgPlaceInk);
             }
 
-            /* 3. Navbar menyesuaikan saat scroll */
+            /* 3. Navbar & tombol Chat Langsung menyesuaikan saat scroll */
             var bar = document.getElementById('lg-navbar');
-            function onScroll() { if (bar) bar.classList.toggle('lg-scrolled', window.scrollY > 24); }
+            var floatingWa = document.getElementById('lg-floating-wa');
+            var floatingWaLink = floatingWa ? floatingWa.querySelector('a') : null;
+            var beranda = document.getElementById('beranda');
+            function onScroll() {
+                if (bar) bar.classList.toggle('lg-scrolled', window.scrollY > 24);
+                if (floatingWa) {
+                    var show = true;
+                    if (beranda) {
+                        var rect = beranda.getBoundingClientRect();
+                        var threshold = Math.min(window.innerHeight * 0.45, 360);
+                        show = window.scrollY > 40 && rect.bottom <= threshold;
+                    }
+                    floatingWa.classList.toggle('opacity-0', !show);
+                    floatingWa.classList.toggle('translate-y-4', !show);
+                    floatingWa.classList.toggle('pointer-events-none', !show);
+                    floatingWa.classList.toggle('opacity-100', show);
+                    floatingWa.classList.toggle('translate-y-0', show);
+                    floatingWa.setAttribute('aria-hidden', show ? 'false' : 'true');
+                    if (floatingWaLink) floatingWaLink.tabIndex = show ? 0 : -1;
+                }
+            }
             window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll, { passive: true });
             onScroll();
         })();
     </script>

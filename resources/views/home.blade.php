@@ -25,8 +25,39 @@
                     Sedia Screw <strong class="text-charcoal font-bold">NAGA BOLT</strong> & <strong class="text-charcoal font-bold">FUJI FASTENER'S</strong>, Dynabolt <strong class="text-charcoal font-bold">LHC</strong>, serta Aluminium Foil & Bubble Foil. Tajam, Kuat, Presisi & Harga Ekonomis untuk Proyek maupun Eceran.
                 </p>
 
-                <!-- Tombol CTA Utama & Sekunder -->
-                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <!-- Trust Points (Stok Ready, Harga Proyek, Siap Kirim) -->
+                <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="lg-card lg-glass flex items-center gap-3 rounded-2xl px-4 py-3.5">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-maroon-light to-maroon-dark text-white shadow-[0_4px_10px_rgba(139,26,26,0.35),inset_0_1px_0_rgba(255,255,255,0.4)]">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        </span>
+                        <span class="flex flex-col leading-tight">
+                            <span class="font-oswald text-base font-bold uppercase tracking-wide text-charcoal">Stok Ready</span>
+                            <span class="mt-0.5 text-[13px] font-medium text-stone-700">Dus &amp; eceran tersedia</span>
+                        </span>
+                    </div>
+                    <div class="lg-card lg-glass flex items-center gap-3 rounded-2xl px-4 py-3.5">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-maroon-light to-maroon-dark text-white shadow-[0_4px_10px_rgba(139,26,26,0.35),inset_0_1px_0_rgba(255,255,255,0.4)]">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.41.59l7 7a2 2 0 010 2.82l-5 5a2 2 0 01-2.82 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg>
+                        </span>
+                        <span class="flex flex-col leading-tight">
+                            <span class="font-oswald text-base font-bold uppercase tracking-wide text-charcoal">Harga Proyek</span>
+                            <span class="mt-0.5 text-[13px] font-medium text-stone-700">Aplikator &amp; kontraktor</span>
+                        </span>
+                    </div>
+                    <div class="lg-card lg-glass flex items-center gap-3 rounded-2xl px-4 py-3.5">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-maroon-light to-maroon-dark text-white shadow-[0_4px_10px_rgba(139,26,26,0.35),inset_0_1px_0_rgba(255,255,255,0.4)]">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                        </span>
+                        <span class="flex flex-col leading-tight">
+                            <span class="font-oswald text-base font-bold uppercase tracking-wide text-charcoal">Siap Kirim</span>
+                            <span class="mt-0.5 text-[13px] font-medium text-stone-700">Area Semarang</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tombol Sosial Media & Sekunder -->
+                <div class="mt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                     <!-- Tombol Sosial Media (Instagram & Facebook) -->
                     <div class="flex items-center gap-3">
                         <a href="{{ $store['instagram_url'] }}" target="_blank" rel="noopener noreferrer"
@@ -55,37 +86,6 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </a>
-                </div>
-
-                <!-- Trust Points Bawah CTA -->
-                <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="lg-card lg-glass flex items-center gap-3 rounded-2xl px-4 py-3.5">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-maroon-light to-maroon-dark text-white shadow-[0_4px_10px_rgba(139,26,26,0.35),inset_0_1px_0_rgba(255,255,255,0.4)]">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                        </span>
-                        <span class="flex flex-col leading-tight">
-                            <span class="font-oswald text-base font-bold uppercase tracking-wide text-charcoal">Stok Ready</span>
-                            <span class="mt-0.5 text-[13px] font-medium text-stone-700">Dus &amp; eceran tersedia</span>
-                        </span>
-                    </div>
-                    <div class="lg-card lg-glass flex items-center gap-3 rounded-2xl px-4 py-3.5">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-maroon-light to-maroon-dark text-white shadow-[0_4px_10px_rgba(139,26,26,0.35),inset_0_1px_0_rgba(255,255,255,0.4)]">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.41.59l7 7a2 2 0 010 2.82l-5 5a2 2 0 01-2.82 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg>
-                        </span>
-                        <span class="flex flex-col leading-tight">
-                            <span class="font-oswald text-base font-bold uppercase tracking-wide text-charcoal">Harga Proyek</span>
-                            <span class="mt-0.5 text-[13px] font-medium text-stone-700">Aplikator &amp; kontraktor</span>
-                        </span>
-                    </div>
-                    <div class="lg-card lg-glass flex items-center gap-3 rounded-2xl px-4 py-3.5">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-maroon-light to-maroon-dark text-white shadow-[0_4px_10px_rgba(139,26,26,0.35),inset_0_1px_0_rgba(255,255,255,0.4)]">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z"/></svg>
-                        </span>
-                        <span class="flex flex-col leading-tight">
-                            <span class="font-oswald text-base font-bold uppercase tracking-wide text-charcoal">Siap Kirim</span>
-                            <span class="mt-0.5 text-[13px] font-medium text-stone-700">Area Semarang</span>
-                        </span>
-                    </div>
                 </div>
 
             </div>
