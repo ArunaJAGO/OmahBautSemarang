@@ -36,56 +36,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS (CDN) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        maroon: {
-                            DEFAULT: '#8B1A1A',
-                            dark: '#6E1414',
-                            deep: '#500E0E',
-                            light: '#B22222',
-                            soft: '#FEE2E2',
-                        },
-                        charcoal: {
-                            DEFAULT: '#1C1C1C',
-                            dark: '#121212',
-                            light: '#2E2E2E',
-                            muted: '#4A5568',
-                        },
-                        cream: {
-                            DEFAULT: '#FDF8D8',
-                            light: '#FFFBE6',
-                            warm: '#F7EEB8',
-                        },
-                        wagreen: {
-                            DEFAULT: '#25D366',
-                            dark: '#128C7E',
-                            hover: '#1EBE5D',
-                        },
-                        brandyellow: {
-                            DEFAULT: '#FFE600',
-                            bright: '#FFF04D',
-                            dark: '#E6CF00',
-                        }
-                    },
-                    fontFamily: {
-                        oswald: ['Oswald', 'Impact', 'sans-serif'],
-                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'industrial': '0 4px 20px -2px rgba(28, 28, 28, 0.12), 0 2px 6px -1px rgba(28, 28, 28, 0.08)',
-                        'hard': '4px 4px 0px 0px #1C1C1C',
-                        'hard-maroon': '4px 4px 0px 0px #8B1A1A',
-                        'hard-yellow': '4px 4px 0px 0px #FFE600',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS (Built Static Stylesheet) -->
+    <link rel="stylesheet" href="/css/app.css">
 
     <!-- Alpine.js (CDN) -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -337,36 +289,6 @@
                 'opens' => '08:00',
                 'closes' => '17:00',
             ]
-        ],
-        'hasOfferCatalog' => [
-            '@type' => 'OfferCatalog',
-            'name' => 'Katalog Produk Omah Baut',
-            'itemListElement' => [
-                [
-                    '@type' => 'Offer',
-                    'itemOffered' => [
-                        '@type' => 'Product',
-                        'name' => "Screw Baja Ringan NAGA BOLT & FUJI FASTENER'S",
-                        'category' => 'Screw',
-                    ],
-                ],
-                [
-                    '@type' => 'Offer',
-                    'itemOffered' => [
-                        '@type' => 'Product',
-                        'name' => 'Dynabolt Beton LHC',
-                        'category' => 'Dynabolt',
-                    ],
-                ],
-                [
-                    '@type' => 'Offer',
-                    'itemOffered' => [
-                        '@type' => 'Product',
-                        'name' => 'Peredam Panas Atap Bubble & Aluminium Foil',
-                        'category' => 'Insulation',
-                    ],
-                ],
-            ],
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) !!}
     </script>
