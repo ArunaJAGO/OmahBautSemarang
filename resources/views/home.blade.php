@@ -60,6 +60,7 @@
                 <div class="mt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                     <!-- Tombol Sosial Media (Instagram & Facebook) -->
                     <div class="flex items-center gap-3">
+                        @if(!empty($store['instagram_url']))
                         <a href="{{ $store['instagram_url'] }}" target="_blank" rel="noopener noreferrer"
                            class="lg-card lg-glass lg-shine inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl text-charcoal font-oswald text-lg uppercase tracking-wider hover:text-maroon active:scale-95"
                            aria-label="Instagram Omah Baut Semarang">
@@ -68,6 +69,7 @@
                             </span>
                             Instagram
                         </a>
+                        @endif
                         <a href="{{ $store['facebook_url'] }}" target="_blank" rel="noopener noreferrer"
                            class="lg-card lg-glass lg-shine inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl text-charcoal font-oswald text-lg uppercase tracking-wider hover:text-maroon active:scale-95"
                            aria-label="Facebook Omah Baut Semarang">
@@ -306,10 +308,10 @@
                 <div>
                     <!-- Gambar Produk -->
                     <button type="button"
-                            @click="$dispatch('lg-zoom', { src: '{{ asset('images/brands/naga-bolt.jpg') }}', alt: 'Skrup Baja Ringan NAGA BOLT' })"
+                            @click="$dispatch('lg-zoom', { src: '/images/brands/naga-bolt.jpg', alt: 'Skrup Baja Ringan NAGA BOLT' })"
                             class="group/img relative mb-5 block w-full aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-maroon"
                             aria-label="Perbesar gambar Skrup Baja Ringan NAGA BOLT">
-                        <img src="{{ asset('images/brands/naga-bolt.jpg') }}" alt="Skrup Baja Ringan NAGA BOLT" width="1000" height="1000" loading="lazy"
+                        <img src="/images/brands/naga-bolt.jpg" alt="Skrup Baja Ringan NAGA BOLT" width="1000" height="1000" loading="lazy"
                              class="h-full w-full object-contain transition-transform duration-500 group-hover/img:scale-105">
                         <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/70 px-2.5 py-1 text-[11px] font-bold text-charcoal shadow backdrop-blur-md">
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6M19 11a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
@@ -366,10 +368,10 @@
                 <div>
                     <!-- Gambar Produk -->
                     <button type="button"
-                            @click="$dispatch('lg-zoom', { src: '{{ asset('images/brands/fuji-fasteners.jpg') }}', alt: 'Drill Self-Drilling Screws FUJI Fasteners' })"
+                            @click="$dispatch('lg-zoom', { src: '/images/brands/fuji-fasteners.jpg', alt: 'Drill Self-Drilling Screws FUJI Fasteners' })"
                             class="group/img relative mb-5 block w-full aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-maroon"
                             aria-label="Perbesar gambar Drill Self-Drilling Screws FUJI FASTENER'S">
-                        <img src="{{ asset('images/brands/fuji-fasteners.jpg') }}" alt="Drill Self-Drilling Screws FUJI FASTENER'S" width="1000" height="1000" loading="lazy"
+                        <img src="/images/brands/fuji-fasteners.jpg" alt="Drill Self-Drilling Screws FUJI FASTENER'S" width="1000" height="1000" loading="lazy"
                              class="h-full w-full object-contain transition-transform duration-500 group-hover/img:scale-105">
                         <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/70 px-2.5 py-1 text-[11px] font-bold text-charcoal shadow backdrop-blur-md">
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6M19 11a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
@@ -426,10 +428,10 @@
                 <div>
                     <!-- Gambar Produk -->
                     <button type="button"
-                            @click="$dispatch('lg-zoom', { src: '{{ asset('images/brands/lhc-dynabolt.jpg') }}', alt: 'LHC Dynabolt Heavy Duty' })"
+                            @click="$dispatch('lg-zoom', { src: '/images/brands/lhc-dynabolt.jpg', alt: 'LHC Dynabolt Heavy Duty' })"
                             class="group/img relative mb-5 block w-full aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-maroon"
                             aria-label="Perbesar gambar LHC Dynabolt Heavy Duty">
-                        <img src="{{ asset('images/brands/lhc-dynabolt.jpg') }}" alt="LHC Dynabolt Heavy Duty" width="1000" height="835" loading="lazy"
+                        <img src="/images/brands/lhc-dynabolt.jpg" alt="LHC Dynabolt Heavy Duty" width="1000" height="835" loading="lazy"
                              class="h-full w-full object-contain transition-transform duration-500 group-hover/img:scale-105">
                         <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/70 px-2.5 py-1 text-[11px] font-bold text-charcoal shadow backdrop-blur-md">
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6M19 11a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>

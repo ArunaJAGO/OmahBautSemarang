@@ -21,7 +21,7 @@ class HomeController extends Controller
             'phone' => '081367954763',
             'phone_display' => '0813-6795-4763',
             'whatsapp_url' => 'https://wa.me/6281367954763',
-            'instagram_url' => 'https://www.instagram.com/GANTI_USERNAME_INSTAGRAM',
+            'instagram_url' => null,
             'facebook_url' => 'https://www.facebook.com/people/Screw-Bajaringan/61592764678930/?rdid=EwPFnQyK9f2PtBja&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19jEBCNSbC%2F',
             'hours' => 'Senin – Sabtu: 08.00 – 17.00 WIB',
             'hours_sub' => 'Minggu & Hari Libur: Tutup / Hubungi via WhatsApp untuk Janji Temu',

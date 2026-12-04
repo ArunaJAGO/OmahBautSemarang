@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     
     <!-- Primary SEO Meta Tags -->
     <title>Omah Baut Semarang | Toko Baut &amp; Fastener Baja Ringan Semarang</title>
-    <meta name="title" content="Omah Baut Semarang | Toko Baut &amp; Fastener Baja Ringan Semarang">
     <meta name="description" content="Toko baut &amp; fastener terlengkap di Pedurungan, Semarang. Sedia Screw NAGA &amp; FUJI, Dynabolt LHC, dan peredam panas atap. Grosir &amp; eceran: 0813-6795-4763.">
-    <meta name="keywords" content="Toko Baut Semarang, Jual Screw Baja Ringan NAGA FUJI Semarang, Jual Dynabolt LHC Pedurungan, Supplier Bubble Foil Aluminium Foil Semarang, Omah Baut Semarang, Baut Baja Ringan Tlogosari, Self Drilling Screw Semarang, Baut Roofing Semarang">
     <meta name="author" content="OMAH BAUT SEMARANG">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://omahbautsemarang.com/">
@@ -298,7 +295,7 @@
     <!-- Structured Data (JSON-LD) for LocalBusiness / HardwareStore -->
     <script type="application/ld+json">
     {!! json_encode([
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => 'HardwareStore',
         '@id' => 'https://omahbautsemarang.com/#hardwarestore',
         'name' => 'OMAH BAUT SEMARANG',

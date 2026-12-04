@@ -2,9 +2,9 @@
 
 @php
     $imageSrc = match($variant) {
-        'badge' => asset('images/omah-baut-badge.png'),
-        'original' => asset('images/logo.jpg'),
-        default => asset('images/omah-baut-logo.png'),
+        'badge' => '/images/omah-baut-badge.png',
+        'original' => '/images/logo.jpg',
+        default => '/images/omah-baut-logo.png',
     };
 @endphp
 
@@ -12,4 +12,4 @@
      alt="Logo OMAH BAUT SEMARANG" 
      class="{{ $class }} object-contain drop-shadow-sm select-none"
      loading="eager"
-     onerror="this.onerror=null; this.src='{{ asset('images/logo.jpg') }}';" />
+     onerror="this.onerror=null; this.src='/images/logo.jpg';" />
