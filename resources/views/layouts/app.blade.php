@@ -6,13 +6,13 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     
     <!-- Primary SEO Meta Tags -->
-    <title>OMAH BAUT SEMARANG | Pusat Screw Baja Ringan NAGA & FUJI, Dynabolt LHC & Peredam Panas</title>
-    <meta name="title" content="OMAH BAUT SEMARANG | Pusat Screw Baja Ringan NAGA & FUJI, Dynabolt LHC & Peredam Panas">
-    <meta name="description" content="Toko baut dan fastener terlengkap di Pedurungan, Semarang. Sedia Screw Baja Ringan NAGA BOLT & FUJI FASTENER'S, Dynabolt LHC, serta Aluminium Foil & Bubble Foil peredam panas atap. Grosir & Eceran. Hubungi 0813-6795-4763.">
+    <title>Omah Baut Semarang | Toko Baut &amp; Fastener Baja Ringan Semarang</title>
+    <meta name="title" content="Omah Baut Semarang | Toko Baut &amp; Fastener Baja Ringan Semarang">
+    <meta name="description" content="Toko baut &amp; fastener terlengkap di Pedurungan, Semarang. Sedia Screw NAGA &amp; FUJI, Dynabolt LHC, dan peredam panas atap. Grosir &amp; eceran: 0813-6795-4763.">
     <meta name="keywords" content="Toko Baut Semarang, Jual Screw Baja Ringan NAGA FUJI Semarang, Jual Dynabolt LHC Pedurungan, Supplier Bubble Foil Aluminium Foil Semarang, Omah Baut Semarang, Baut Baja Ringan Tlogosari, Self Drilling Screw Semarang, Baut Roofing Semarang">
     <meta name="author" content="OMAH BAUT SEMARANG">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="https://omahbautsemarang.com/">
 
     <!-- Local SEO Geo Tags (Semarang) -->
     <meta name="geo.region" content="ID-JT">
@@ -21,16 +21,18 @@
     <meta name="ICBM" content="-6.983516, 110.459346">
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="business.business">
-    <meta property="og:title" content="OMAH BAUT SEMARANG | Pusat Screw, Dynabolt & Peredam Panas">
-    <meta property="og:description" content="Spesialis Fastener & Insulation di Tlogosari Pedurungan Semarang. Ready stock Screw NAGA & FUJI, Dynabolt LHC, Aluminium & Bubble Foil. Chat WA 0813-6795-4763.">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Omah Baut Semarang | Toko Baut &amp; Fastener Baja Ringan Semarang">
+    <meta property="og:description" content="Toko baut &amp; fastener terlengkap di Pedurungan, Semarang. Sedia Screw NAGA &amp; FUJI, Dynabolt LHC, serta Aluminium &amp; Bubble Foil. Chat WA 0813-6795-4763.">
+    <meta property="og:url" content="https://omahbautsemarang.com/">
     <meta property="og:site_name" content="OMAH BAUT SEMARANG">
-    <meta property="business:contact_data:street_address" content="Jl. Tlogo Mukti Raya No.925, Tlogosari Kulon">
-    <meta property="business:contact_data:locality" content="Semarang">
-    <meta property="business:contact_data:region" content="Jawa Tengah">
-    <meta property="business:contact_data:postal_code" content="50196">
-    <meta property="business:contact_data:country_name" content="Indonesia">
+    <meta property="og:image" content="https://omahbautsemarang.com/images/omah-baut-logo.png">
+    <meta property="og:image:alt" content="Logo Omah Baut Semarang - Toko Baut &amp; Fastener Semarang">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Omah Baut Semarang | Toko Baut &amp; Fastener Baja Ringan Semarang">
+    <meta name="twitter:description" content="Toko baut &amp; fastener terlengkap di Pedurungan, Semarang. Sedia Screw NAGA &amp; FUJI, Dynabolt LHC, dan peredam panas atap.">
+    <meta name="twitter:image" content="https://omahbautsemarang.com/images/omah-baut-logo.png">
 
     <!-- Google Fonts: Oswald (Heading) & Plus Jakarta Sans (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,24 +300,38 @@
     {!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'HardwareStore',
+        '@id' => 'https://omahbautsemarang.com/#hardwarestore',
         'name' => 'OMAH BAUT SEMARANG',
-        'image' => url('/images/og-image.jpg'),
-        'description' => "Pusat Screw Baja Ringan NAGA & FUJI, Dynabolt LHC, serta Aluminium Foil & Bubble Foil di Pedurungan, Semarang.",
+        'image' => [
+            'https://omahbautsemarang.com/images/omah-baut-logo.png',
+            'https://omahbautsemarang.com/images/brands/naga-bolt.jpg',
+            'https://omahbautsemarang.com/images/brands/fuji-fasteners.jpg',
+            'https://omahbautsemarang.com/images/brands/lhc-dynabolt.jpg',
+        ],
+        'logo' => 'https://omahbautsemarang.com/images/omah-baut-logo.png',
+        'description' => "Toko baut & fastener di Pedurungan, Semarang. Sedia Screw Baja Ringan NAGA & FUJI, Dynabolt LHC, serta Aluminium Foil & Bubble Foil.",
         'telephone' => '+6281367954763',
-        'url' => url('/'),
+        'url' => 'https://omahbautsemarang.com/',
         'priceRange' => '$$',
         'address' => [
             '@type' => 'PostalAddress',
-            'streetAddress' => 'Jl. Tlogo Mukti Raya No.925, Tlogosari Kulon',
+            'streetAddress' => 'Jl. Tlogo Mukti Raya No.925, Tlogosari Kulon, Kec. Pedurungan',
             'addressLocality' => 'Semarang',
             'addressRegion' => 'Jawa Tengah',
             'postalCode' => '50196',
             'addressCountry' => 'ID',
         ],
+        'areaServed' => [
+            '@type' => 'City',
+            'name' => 'Semarang',
+        ],
         'geo' => [
             '@type' => 'GeoCoordinates',
             'latitude' => -6.9835157,
             'longitude' => 110.4593457,
+        ],
+        'sameAs' => [
+            'https://www.facebook.com/people/Screw-Bajaringan/61592764678930/',
         ],
         'openingHoursSpecification' => [
             [
@@ -660,7 +676,7 @@
              class="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
              role="dialog" aria-modal="true">
             <div class="relative max-h-full">
-                <img :src="src" :alt="alt" class="max-h-[88vh] w-auto max-w-full rounded-2xl border border-white/40 shadow-2xl">
+                <img :src="src" alt="Preview produk Omah Baut Semarang" :alt="alt || 'Preview produk Omah Baut Semarang'" class="max-h-[88vh] w-auto max-w-full rounded-2xl border border-white/40 shadow-2xl">
                 <button type="button" @click="src = null"
                         class="absolute -right-2 -top-2 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/85 text-charcoal shadow-lg backdrop-blur-md hover:bg-white"
                         aria-label="Tutup gambar">
