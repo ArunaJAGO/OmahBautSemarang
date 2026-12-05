@@ -77,7 +77,7 @@
                                required
                                autofocus
                                autocomplete="username"
-                               placeholder="admin@omahbautsemarang.com"
+                               placeholder=""
                                class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm text-charcoal placeholder-stone-400 focus:border-maroon focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon/20 transition">
                     </div>
 
