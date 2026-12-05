@@ -44,6 +44,10 @@
 
     <style>
         [x-cloak] { display: none !important; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 7rem; /* tinggi navbar + sedikit jarak */
+        }
         ::selection {
             background-color: #8B1A1A;
             color: #FFFFFF;
@@ -173,16 +177,16 @@
             position: relative;
             z-index: 1;
             white-space: nowrap;
-            padding: 0.9rem 0.75rem;
+            padding: 0.5rem 0.72rem;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.8125rem;
             font-weight: 600;
             letter-spacing: 0.01em;
-            line-height: 1.2;
+            line-height: 1.25;
             color: #1C1C1C;
             transition: color .25s ease;
         }
-        @media (min-width: 1440px) { .lg-nav-link { font-size: 0.92rem; padding: 0.95rem 1rem; } }
+        @media (min-width: 1440px) { .lg-nav-link { font-size: 0.875rem; padding: 0.56rem 0.92rem; } }
         .lg-nav-link:hover { color: #8B1A1A; }
         .lg-nav-link.is-active { color: #8B1A1A; font-weight: 700; }
         /* oval kaca timbul */
@@ -322,32 +326,33 @@
         <div class="max-w-[88rem] mx-auto">
             <!-- Glass Pill Container -->
             <div id="lg-navbar" class="lg-glass lg-intro rounded-2xl sm:rounded-3xl">
-                <div class="px-4 sm:px-6 xl:px-5 min-[1440px]:px-8 flex items-center justify-between gap-4 xl:gap-5 h-24">
+                <div class="px-4 sm:px-6 min-[1440px]:px-7 flex items-center justify-between gap-3 xl:gap-5 h-[4.75rem] sm:h-20">
                     
                     <!-- Left: Logo Image & Store Title -->
-                    <a href="#beranda" class="flex items-center space-x-3 sm:space-x-4 group py-1.5 shrink-0">
-                        <div class="relative p-1 rounded-xl bg-white/60 backdrop-blur-sm border border-white/80 shadow-sm group-hover:scale-105 transition-transform duration-300">
-                            <x-logo class="h-12 sm:h-14 w-auto" />
+                    <a href="#beranda" class="flex items-center space-x-2.5 sm:space-x-3 group py-1 shrink-0">
+                        <div class="relative p-1 rounded-xl bg-white/70 backdrop-blur-sm border border-white/80 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                            <x-logo class="h-10 sm:h-11 w-auto" />
                         </div>
                         <div class="flex flex-col">
-                            <span class="font-oswald text-xl sm:text-[1.35rem] xl:text-[1.3rem] min-[1440px]:text-2xl font-bold tracking-tight text-charcoal leading-none whitespace-nowrap">
+                            <span class="font-oswald text-lg sm:text-xl min-[1440px]:text-[1.35rem] font-bold tracking-tight text-charcoal leading-none whitespace-nowrap">
                                 OMAH BAUT <span class="text-maroon">SEMARANG</span>
                             </span>
-                            <span class="text-[9px] sm:text-[10px] xl:text-[11px] text-stone-600 font-semibold uppercase tracking-wide mt-1 whitespace-nowrap">
-                                Spesialis Fastener & Insulation
+                            <span class="text-[9px] sm:text-[10px] text-stone-600 font-semibold uppercase tracking-wider mt-1 whitespace-nowrap">
+                                Spesialis Fastener &amp; Insulation
                             </span>
                         </div>
                     </a>
 
                     <!-- Center: Desktop Menu Links (Liquid Hover Pills) -->
-                    <nav class="lg-nav hidden xl:flex items-center justify-center gap-0 p-1.5 min-[1440px]:p-2 rounded-full shrink-0">
+                    <nav class="lg-nav hidden xl:flex items-center justify-center gap-0.5 p-1.5 rounded-full shrink-0">
                         <span class="lg-nav-ink" aria-hidden="true"></span>
                         <a href="#beranda" class="lg-nav-link">Beranda</a>
                         <a href="#tentang" class="lg-nav-link">Tentang Kami</a>
-                        <a href="#merek" class="lg-nav-link">Merek & Keunggulan</a>
+                        <a href="#merek" class="lg-nav-link">Merek &amp; Keunggulan</a>
                         <a href="#kegunaan" class="lg-nav-link">Kegunaan</a>
                         <a href="#katalog" class="lg-nav-link">Katalog Produk</a>
-                        <a href="#kontak" class="lg-nav-link">Lokasi & Kontak</a>
+                        <a href="#galeri" class="lg-nav-link">Galeri Kami</a>
+                        <a href="#review" class="lg-nav-link">Review Kami</a>
                     </nav>
 
                     <!-- Right: Liquid Glass CTA Button -->
@@ -355,7 +360,7 @@
                         <a href="https://wa.me/6281367954763?text=Halo%20Admin%20Omah%20Baut%20Semarang,%20saya%20mau%20konsultasi%20stok%20dan%20harga%20material." 
                            target="_blank" 
                            rel="noopener noreferrer"
-                           class="lg-glass lg-glass-dark lg-shine relative inline-flex items-center px-5 py-2.5 rounded-full text-white font-oswald text-sm sm:text-base tracking-wide uppercase hover:scale-[1.04] active:scale-95 transition-transform duration-200 group">
+                           class="lg-glass lg-glass-dark lg-shine relative inline-flex items-center px-4 xl:px-5 py-2.5 rounded-full text-white font-oswald text-sm tracking-wide uppercase whitespace-nowrap hover:scale-[1.04] active:scale-95 transition-transform duration-200 group">
                             <span class="absolute inset-0 w-full h-full bg-gradient-to-t from-transparent via-white/10 to-white/25 pointer-events-none"></span>
                             <svg class="w-4 h-4 mr-2 fill-current text-white shrink-0 group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                             <span class="relative z-10">Hubungi Kami</span>
@@ -398,7 +403,8 @@
                     <a @click="mobileMenuOpen = false" href="#merek" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-charcoal hover:bg-white/90 hover:text-maroon transition-all">Merek & Keunggulan</a>
                     <a @click="mobileMenuOpen = false" href="#kegunaan" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-charcoal hover:bg-white/90 hover:text-maroon transition-all">Kegunaan</a>
                     <a @click="mobileMenuOpen = false" href="#katalog" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-charcoal hover:bg-white/90 hover:text-maroon transition-all">Katalog Produk</a>
-                    <a @click="mobileMenuOpen = false" href="#kontak" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-charcoal hover:bg-white/90 hover:text-maroon transition-all">Lokasi & Kontak</a>
+                    <a @click="mobileMenuOpen = false" href="#galeri" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-charcoal hover:bg-white/90 hover:text-maroon transition-all">Galeri Kami</a>
+                    <a @click="mobileMenuOpen = false" href="#review" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-charcoal hover:bg-white/90 hover:text-maroon transition-all">Review Kami</a>
                     <div class="pt-2">
                         <a href="https://wa.me/6281367954763?text=Halo%20Admin%20Omah%20Baut%20Semarang,%20saya%20mau%20tanya%20stok%20material." 
                            target="_blank" 
@@ -624,23 +630,31 @@
 
     <script>
         (function () {
-            var links = document.querySelectorAll('.lg-nav-link');
-            var map = {};
-            links.forEach(function (a) { map[a.getAttribute('href')] = a; });
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) {
-                        links.forEach(function (l) { l.classList.remove('is-active'); });
-                        var a = map['#' + e.target.id];
-                        if (a) { a.classList.add('is-active'); }
-                        if (window.lgPlaceInk) window.lgPlaceInk();
+            var links = Array.prototype.slice.call(document.querySelectorAll('.lg-nav-link'));
+            var sections = links.map(function (a) {
+                var id = a.getAttribute('href');
+                return { link: a, el: id ? document.querySelector(id) : null };
+            }).filter(function (item) { return !!item.el; });
+
+            function updateActiveNav() {
+                if (!sections.length) return;
+                var current = sections[0];
+                var offset = 180;
+                for (var i = 0; i < sections.length; i++) {
+                    if (sections[i].el.getBoundingClientRect().top <= offset) {
+                        current = sections[i];
                     }
-                });
-            }, { rootMargin: '-45% 0px -50% 0px' });
-            Object.keys(map).forEach(function (h) {
-                var el = document.querySelector(h);
-                if (el) io.observe(el);
-            });
+                }
+                links.forEach(function (l) { l.classList.remove('is-active'); });
+                current.link.classList.add('is-active');
+                if (window.lgPlaceInk) window.lgPlaceInk();
+            }
+
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            window.addEventListener('resize', updateActiveNav, { passive: true });
+            window.addEventListener('hashchange', function () { setTimeout(updateActiveNav, 50); });
+            window.addEventListener('load', updateActiveNav);
+            updateActiveNav();
         })();
     </script>
 
@@ -663,10 +677,10 @@
             var links = nav ? nav.querySelectorAll('.lg-nav-link') : [];
             function moveTo(link) {
                 if (!link || !ink) return;
-                ink.style.left = (link.offsetLeft - 4) + 'px';
-                ink.style.top = (link.offsetTop - 2) + 'px';
-                ink.style.width = (link.offsetWidth + 8) + 'px';
-                ink.style.height = (link.offsetHeight + 4) + 'px';
+                ink.style.left = link.offsetLeft + 'px';
+                ink.style.top = link.offsetTop + 'px';
+                ink.style.width = link.offsetWidth + 'px';
+                ink.style.height = link.offsetHeight + 'px';
                 ink.classList.add('is-ready');
                 if (!reduce) {
                     ink.classList.remove('is-moving');

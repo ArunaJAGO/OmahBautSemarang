@@ -627,55 +627,84 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             
             @foreach($products as $p)
-                <div x-show="activeTab === 'semua' || activeTab === '{{ $p['category'] }}'"
+                @php
+                    $isSoldOut = $p->stock_status === 'habis';
+                @endphp
+                <div x-show="activeTab === 'semua' || activeTab === '{{ $p->category }}'"
                      x-transition:enter="transition ease-out duration-300"
                      x-transition:enter-start="opacity-0 scale-95"
                      x-transition:enter-end="opacity-100 scale-100"
-                     class="bg-white rounded-2xl border border-stone-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+                     class="{{ $isSoldOut ? 'soldout-card bg-stone-100' : 'bg-white' }} rounded-2xl border border-stone-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
                     
                     <!-- Card Top: Visual Placeholder / Kemasan Khas Merek -->
-                    <div class="relative bg-gradient-to-tr from-stone-100 via-stone-50 to-stone-200 p-6 border-b border-stone-200 flex flex-col items-center justify-center min-h-[190px] overflow-hidden">
-                        
-                        <!-- Watermark Background Text -->
-                        <span class="absolute -right-2 -bottom-4 text-stone-200 font-oswald text-6xl font-black uppercase select-none opacity-40 pointer-events-none">
-                            {{ $p['category'] }}
-                        </span>
+                    <div class="relative border-b border-stone-200 overflow-hidden">
+                        @if($isSoldOut)
+                            <div class="soldout-stamp" aria-label="Stok Habis / Sold Out"><span>SOLD OUT</span></div>
+                        @endif
 
-                        <!-- Brand Badge Floating -->
-                        <div class="absolute top-3.5 left-3.5">
-                            <span class="inline-block px-2.5 py-1 rounded text-[11px] font-bold font-oswald uppercase tracking-wider {{ $p['badge_color'] }} shadow-sm">
-                                {{ $p['brand_tag'] }}
-                            </span>
+                        <!-- Stock Status Badge Top-Right -->
+                        <div class="absolute top-3.5 right-3.5 z-10">
+                            @if($p->stock_status === 'ready')
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Ready Stok
+                                </span>
+                            @elseif($p->stock_status === 'menipis')
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300 shadow-sm">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                    Stok Menipis
+                                </span>
+                            @else
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-100 text-red-800 border border-red-300 shadow-sm">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                                    SOLD OUT
+                                </span>
+                            @endif
                         </div>
 
-                        <!-- Visual Illustration Card Graphic -->
-                        <div class="relative z-10 text-center py-2">
-                            @if($p['category'] === 'screw')
-                                <!-- Screw Graphic Illustration -->
-                                <div class="w-20 h-20 mx-auto rounded-2xl bg-white border-2 border-red-600 shadow-md flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
-                                    <svg class="w-12 h-12 text-red-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M8 5l8 4M8 10l8 4M8 15l8 4M9 20l3 3 3-3" />
-                                    </svg>
-                                </div>
-                            @elseif($p['category'] === 'dynabolt')
-                                <!-- Dynabolt Graphic Illustration -->
-                                <div class="w-20 h-20 mx-auto rounded-2xl bg-white border-2 border-amber-600 shadow-md flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
-                                    <svg class="w-12 h-12 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                                    </svg>
-                                </div>
-                            @else
-                                <!-- Foil Insulation Graphic Illustration -->
-                                <div class="w-20 h-20 mx-auto rounded-2xl bg-white border-2 border-slate-600 shadow-md flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
-                                    <svg class="w-12 h-12 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                                    </svg>
-                                </div>
-                            @endif
-
-                            <span class="inline-block mt-3 text-xs font-bold text-stone-700 bg-white/90 px-3 py-0.5 rounded-full border border-stone-300 shadow-sm">
-                                {{ $p['head_style'] }}
+                        <div class="card-visual relative bg-gradient-to-tr from-stone-100 via-stone-50 to-stone-200 p-6 flex flex-col items-center justify-center min-h-[190px] overflow-hidden">
+                            
+                            <!-- Watermark Background Text -->
+                            <span class="absolute -right-2 -bottom-4 text-stone-200 font-oswald text-6xl font-black uppercase select-none opacity-40 pointer-events-none">
+                                {{ $p->category }}
                             </span>
+
+                            <!-- Brand Badge Floating -->
+                            <div class="absolute top-3.5 left-3.5">
+                                <span class="inline-block px-2.5 py-1 rounded text-[11px] font-bold font-oswald uppercase tracking-wider {{ $p->badge_color }} shadow-sm">
+                                    {{ $p->brand_tag }}
+                                </span>
+                            </div>
+
+                            <!-- Visual Illustration Card Graphic -->
+                            <div class="relative z-10 text-center py-2">
+                                @if($p->category === 'screw')
+                                    <!-- Screw Graphic Illustration -->
+                                    <div class="w-20 h-20 mx-auto rounded-2xl bg-white border-2 border-red-600 shadow-md flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                                        <svg class="w-12 h-12 text-red-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M8 5l8 4M8 10l8 4M8 15l8 4M9 20l3 3 3-3" />
+                                        </svg>
+                                    </div>
+                                @elseif($p->category === 'dynabolt')
+                                    <!-- Dynabolt Graphic Illustration -->
+                                    <div class="w-20 h-20 mx-auto rounded-2xl bg-white border-2 border-amber-600 shadow-md flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                                        <svg class="w-12 h-12 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                        </svg>
+                                    </div>
+                                @else
+                                    <!-- Foil Insulation Graphic Illustration -->
+                                    <div class="w-20 h-20 mx-auto rounded-2xl bg-white border-2 border-slate-600 shadow-md flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-300">
+                                        <svg class="w-12 h-12 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                        </svg>
+                                    </div>
+                                @endif
+
+                                <span class="inline-block mt-3 text-xs font-bold text-stone-700 bg-white/90 px-3 py-0.5 rounded-full border border-stone-300 shadow-sm">
+                                    {{ $p->head_style }}
+                                </span>
+                            </div>
                         </div>
                     </div>
 
@@ -684,35 +713,35 @@
                         <div>
                             <!-- Merek & Nama Produk -->
                             <div class="mb-2">
-                                <span class="text-xs font-bold text-maroon uppercase tracking-wide block">
-                                    {{ $p['brand'] }}
+                                <span class="text-xs font-bold uppercase tracking-wide block {{ $isSoldOut ? 'text-stone-500' : 'text-maroon' }}">
+                                    {{ $p->brand }}
                                 </span>
-                                <h3 class="font-oswald text-xl sm:text-2xl font-bold text-charcoal leading-snug group-hover:text-maroon transition-colors">
-                                    {{ $p['name'] }}
+                                <h3 class="font-oswald text-xl sm:text-2xl font-bold leading-snug transition-colors {{ $isSoldOut ? 'text-stone-600' : 'text-charcoal group-hover:text-maroon' }}">
+                                    {{ $p->name }}
                                 </h3>
                             </div>
 
-                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
-                                {{ $p['description'] }}
+                            <p class="text-xs sm:text-sm leading-relaxed mb-4 {{ $isSoldOut ? 'text-stone-500' : 'text-stone-600' }}">
+                                {{ $p->description }}
                             </p>
 
                             <!-- Spesifikasi Singkat Box -->
-                            <div class="bg-stone-50 rounded-lg p-3 text-xs space-y-1.5 border border-stone-200 mb-4">
+                            <div class="{{ $isSoldOut ? 'bg-stone-200/70 border-stone-300' : 'bg-stone-50 border-stone-200' }} rounded-lg p-3 text-xs space-y-1.5 border mb-4">
                                 <div>
-                                    <strong class="text-charcoal font-semibold">Ukuran Ready:</strong>
-                                    <span class="text-stone-700">{{ $p['sizes'] }}</span>
+                                    <strong class="{{ $isSoldOut ? 'text-stone-600' : 'text-charcoal' }} font-semibold">Ukuran Ready:</strong>
+                                    <span class="{{ $isSoldOut ? 'text-stone-500' : 'text-stone-700' }}">{{ $p->sizes }}</span>
                                 </div>
                                 <div>
-                                    <strong class="text-charcoal font-semibold">Kemasan:</strong>
-                                    <span class="text-stone-700">{{ $p['packing'] }}</span>
+                                    <strong class="{{ $isSoldOut ? 'text-stone-600' : 'text-charcoal' }} font-semibold">Kemasan:</strong>
+                                    <span class="{{ $isSoldOut ? 'text-stone-500' : 'text-stone-700' }}">{{ $p->packing }}</span>
                                 </div>
                             </div>
 
                             <!-- Bullet Points Keunggulan -->
-                            <ul class="space-y-1.5 text-xs text-stone-700 mb-6">
-                                @foreach($p['highlights'] as $hl)
+                            <ul class="space-y-1.5 text-xs mb-6 {{ $isSoldOut ? 'text-stone-500' : 'text-stone-700' }}">
+                                @foreach($p->highlights as $hl)
                                     <li class="flex items-start">
-                                        <span class="text-wagreen-dark font-bold mr-1.5 shrink-0">✓</span>
+                                        <span class="{{ $isSoldOut ? 'text-stone-400' : 'text-wagreen-dark' }} font-bold mr-1.5 shrink-0">✓</span>
                                         <span>{{ $hl }}</span>
                                     </li>
                                 @endforeach
@@ -720,15 +749,15 @@
                         </div>
 
                         <!-- Card CTA: Tanya Stok via WA -->
-                        <div class="pt-2 border-t border-stone-100">
-                            <a href="https://wa.me/6281367954763?text={{ urlencode($p['wa_text']) }}" 
+                        <div class="pt-2 border-t {{ $isSoldOut ? 'border-stone-200' : 'border-stone-100' }}">
+                            <a href="https://wa.me/6281367954763?text={{ urlencode($p->wa_text) }}" 
                                target="_blank" 
                                rel="noopener noreferrer"
-                               class="w-full inline-flex items-center justify-center py-3 px-4 bg-wagreen hover:bg-wagreen-hover text-white font-oswald text-base uppercase tracking-wider font-bold rounded-lg shadow transition active:scale-95 group/btn">
+                               class="w-full inline-flex items-center justify-center py-3 px-4 {{ $isSoldOut ? 'bg-stone-600 hover:bg-stone-700' : 'bg-wagreen hover:bg-wagreen-hover' }} text-white font-oswald text-base uppercase tracking-wider font-bold rounded-lg shadow transition active:scale-95 group/btn">
                                 <svg class="w-5 h-5 mr-2 fill-current text-white shrink-0 group-hover/btn:scale-110 transition-transform" viewBox="0 0 24 24">
                                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
                                 </svg>
-                                Tanya Stok & Harga
+                                {{ $isSoldOut ? 'Tanya Restock' : 'Tanya Stok & Harga' }}
                             </a>
                         </div>
 
@@ -828,7 +857,237 @@
 
 
 <!-- =========================================================================
-     7. PRE-FOOTER CTA SECTION (Highlight Kontak & Konsultasi)
+     7. GALERI KAMI (Foto Toko, Stok & Proyek dengan Lightbox lg-zoom)
+     ========================================================================= -->
+<section id="galeri" class="py-16 sm:py-20 bg-white border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-maroon block mb-1">
+                Dokumentasi Toko &amp; Material
+            </span>
+            <h2 class="font-oswald text-3xl sm:text-4xl font-bold uppercase text-charcoal tracking-tight">
+                Galeri Kami
+            </h2>
+            <div class="w-16 h-1 bg-maroon mx-auto mt-3 mb-4 rounded-full"></div>
+            <p class="text-stone-600 text-sm sm:text-base">
+                Lihat suasana toko, ketersediaan stok dus &amp; roll di gudang, serta pengiriman material untuk proyek konstruksi di Semarang dan sekitarnya.
+            </p>
+        </div>
+
+        @if($galleryItems->isNotEmpty())
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($galleryItems as $item)
+                    <div class="bg-stone-50 rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md hover:border-maroon/50 transition-all group flex flex-col">
+                        <button type="button"
+                                @click="$dispatch('lg-zoom', { src: '{{ $item->image_url }}', alt: @js($item->alt_text) })"
+                                class="group/img relative block w-full aspect-[4/3] overflow-hidden bg-stone-200 focus:outline-none focus:ring-2 focus:ring-maroon"
+                                aria-label="Perbesar foto {{ $item->title }}">
+                            <img src="{{ $item->image_url }}"
+                                 alt="{{ $item->alt_text }}"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105">
+                            <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/80 px-2.5 py-1 text-[11px] font-bold text-charcoal shadow backdrop-blur-md">
+                                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6M19 11a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+                                Perbesar
+                            </span>
+                        </button>
+                        <div class="p-4 flex-1">
+                            <h3 class="font-oswald text-lg font-bold text-charcoal uppercase leading-snug">
+                                {{ $item->title }}
+                            </h3>
+                            @if($item->caption)
+                                <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                                    {{ $item->caption }}
+                                </p>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="bg-cream-light/70 rounded-2xl border border-stone-200 p-8 text-center max-w-2xl mx-auto">
+                <p class="text-sm text-stone-600">
+                    Dokumentasi foto galeri toko dan pengiriman proyek akan segera ditampilkan di sini.
+                </p>
+            </div>
+        @endif
+
+    </div>
+</section>
+
+
+<!-- =========================================================================
+     8. REVIEW KAMI (Testimoni Pelanggan Approved + Form Kirim Review)
+     ========================================================================= -->
+<section id="review" class="py-16 sm:py-20 bg-stone-50 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-maroon block mb-1">
+                Kepercayaan Pelanggan &amp; Kontraktor
+            </span>
+            <h2 class="font-oswald text-3xl sm:text-4xl font-bold uppercase text-charcoal tracking-tight">
+                Review Kami
+            </h2>
+            <div class="w-16 h-1 bg-maroon mx-auto mt-3 mb-4 rounded-full"></div>
+            <p class="text-stone-600 text-sm sm:text-base">
+                Ulasan asli dari para aplikator baja ringan, kontraktor proyek, dan pelanggan toko Omah Baut Semarang.
+            </p>
+
+            @if($reviewCount > 0)
+                <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-3 bg-white px-5 py-2.5 rounded-full border border-stone-200 shadow-sm">
+                    <div class="flex items-center gap-1 text-amber-400" aria-label="Rating rata-rata {{ $averageRating }} dari 5">
+                        @for($star = 1; $star <= 5; $star++)
+                            <svg class="w-4 h-4 fill-current {{ $star <= round($averageRating) ? 'text-amber-400' : 'text-stone-300' }}" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        @endfor
+                    </div>
+                    <span class="font-oswald text-lg font-bold text-charcoal">{{ number_format($averageRating, 1) }} / 5.0</span>
+                    <span class="text-xs text-stone-500">({{ $reviewCount }} ulasan)</span>
+                </div>
+            @endif
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Approved Review Cards (7 cols) -->
+            <div class="lg:col-span-7 space-y-4">
+                @if($reviews->isNotEmpty())
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        @foreach($reviews as $rev)
+                            <article class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <div class="flex items-center gap-0.5" aria-label="Rating {{ $rev->rating }} dari 5 bintang">
+                                            @for($s = 1; $s <= 5; $s++)
+                                                <svg class="w-4 h-4 fill-current {{ $s <= $rev->rating ? 'text-amber-400' : 'text-stone-200' }}" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            @endfor
+                                        </div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-600 border border-stone-200">
+                                            {{ $rev->source ?: 'Website' }}
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                                        "{{ $rev->comment }}"
+                                    </p>
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+                                    <strong class="font-bold text-charcoal">{{ $rev->name }}</strong>
+                                    <span class="text-stone-400">{{ optional($rev->reviewed_at)->format('d M Y') }}</span>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center">
+                        <p class="text-sm text-stone-600">
+                            Belum ada ulasan yang ditampilkan. Jadilah pelanggan pertama yang memberikan ulasan melalui formulir di samping!
+                        </p>
+                    </div>
+                @endif
+            </div>
+
+            <!-- Form Kirim Review (5 cols, dengan Honeypot & Rate Limit) -->
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-2xl border-2 border-charcoal p-6 sm:p-7 shadow-hard"
+                     x-data="{ rating: {{ (int) old('rating', 5) }} }">
+                    <h3 class="font-oswald text-2xl font-bold uppercase text-charcoal mb-1">
+                        Kirim Ulasan Anda
+                    </h3>
+                    <p class="text-xs text-stone-600 mb-5">
+                        Pernah belanja baut, dynabolt, atau peredam panas di Omah Baut Semarang? Bagikan pengalaman Anda.
+                    </p>
+
+                    @if (session('review_status'))
+                        <div class="mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs sm:text-sm text-emerald-800 font-medium">
+                            {{ session('review_status') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->review->any())
+                        <div class="mb-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs sm:text-sm text-maroon font-medium">
+                            {{ $errors->review->first() }}
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('reviews.store') }}" class="space-y-4">
+                        @csrf
+
+                        <!-- Honeypot anti-spam -->
+                        <div class="sr-only" aria-hidden="true">
+                            <label for="website_url">Website</label>
+                            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+                                Penilaian Bintang
+                            </label>
+                            <input type="hidden" name="rating" :value="rating">
+                            <div class="flex items-center gap-1.5">
+                                @for($i = 1; $i <= 5; $i++)
+                                    <button type="button"
+                                            @click="rating = {{ $i }}"
+                                            class="p-1 rounded focus:outline-none focus:ring-2 focus:ring-maroon transition-transform hover:scale-110"
+                                            aria-label="Pilih {{ $i }} bintang">
+                                        <svg class="w-7 h-7 fill-current transition-colors"
+                                             :class="rating >= {{ $i }} ? 'text-amber-400' : 'text-stone-300'"
+                                             viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </button>
+                                @endfor
+                                <span class="ml-2 text-xs font-bold text-stone-600" x-text="rating + ' / 5'"></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="review_name" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+                                Nama Anda / Proyek
+                            </label>
+                            <input id="review_name"
+                                   name="name"
+                                   type="text"
+                                   value="{{ old('name') }}"
+                                   required
+                                   maxlength="100"
+                                   placeholder="Contoh: Pak Budi - Aplikator Pedurungan"
+                                   class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm text-charcoal placeholder-stone-400 focus:border-maroon focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon/20">
+                        </div>
+
+                        <div>
+                            <label for="review_comment" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+                                Komentar / Pengalaman
+                            </label>
+                            <textarea id="review_comment"
+                                      name="comment"
+                                      rows="3"
+                                      required
+                                      maxlength="1000"
+                                      placeholder="Tulis ulasan Anda mengenai kualitas baut, harga, atau pelayanan toko..."
+                                      class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm text-charcoal placeholder-stone-400 focus:border-maroon focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon/20">{{ old('comment') }}</textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3 px-5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-oswald text-base uppercase tracking-wider font-bold shadow transition active:scale-[0.99]">
+                            Kirim Ulasan
+                        </button>
+                        <p class="text-[11px] text-stone-500 text-center">
+                            Ulasan akan tampil setelah diverifikasi admin.
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================================
+     9. PRE-FOOTER CTA SECTION (Highlight Kontak & Konsultasi)
      ========================================================================= -->
 <section class="py-14 bg-gradient-to-r from-maroon via-maroon-dark to-maroon text-white relative overflow-hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">

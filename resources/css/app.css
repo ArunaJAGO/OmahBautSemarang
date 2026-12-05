@@ -1,3 +1,68 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.soldout-card .card-visual {
+    filter: grayscale(1);
+    opacity: .55;
+}
+
+.soldout-stamp {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.soldout-stamp span {
+    font-family: 'Oswald', Impact, sans-serif;
+    font-weight: 800;
+    font-size: 2.25rem;
+    letter-spacing: .12em;
+    color: #C62828;
+    border: 5px solid #C62828;
+    border-radius: 12px;
+    padding: .15em .6em;
+    background: rgba(255, 255, 255, .35);
+    transform: rotate(-14deg);
+    animation: stampIn .6s cubic-bezier(.2, 1.4, .4, 1) both,
+        stampPulse 3s ease-in-out 1s infinite;
+}
+
+@keyframes stampIn {
+    0% {
+        opacity: 0;
+        transform: rotate(-14deg) scale(2.6);
+    }
+
+    60% {
+        opacity: 1;
+        transform: rotate(-14deg) scale(.92);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(-14deg) scale(1);
+    }
+}
+
+@keyframes stampPulse {
+
+    0%,
+    100% {
+        transform: rotate(-14deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-14deg) scale(1.04);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .soldout-stamp span {
+        animation: none;
+    }
+}

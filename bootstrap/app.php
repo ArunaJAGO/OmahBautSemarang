@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AdminNoIndex;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Vercel terminates HTTPS at its proxy; trust it so route()/asset() URLs stay https.
+        $middleware->trustProxies(at: '*');
+
+        $middleware->append(AdminNoIndex::class);
+
+        $middleware->alias([
+            'admin.noindex' => AdminNoIndex::class,
+        ]);
+
+        $middleware->redirectGuestsTo(fn (Request $request) => route('admin.login'));
+        $middleware->redirectUsersTo(fn (Request $request) => route('admin.products.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
