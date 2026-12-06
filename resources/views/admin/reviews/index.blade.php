@@ -171,7 +171,7 @@
 
                                         <form method="POST"
                                               action="{{ route('admin.reviews.destroy', $rev) }}"
-                                              onsubmit="return confirm('Hapus review dari {{ addslashes($rev->name) }}?')">
+                                              onsubmit="return confirm('Hapus review dari ' + {{ Js::from($rev->name) }} + '?')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"

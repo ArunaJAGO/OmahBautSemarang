@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.git
+/node_modules
+/tests
+/OmahBautSemarang
+/storage/logs/*.log
+AGENTS.md
+CLAUDE.md
+README.md
+phpunit.xml
+*.bak
+*.sql
+*.sqlite

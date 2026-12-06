@@ -34,4 +34,9 @@ foreach ([
     $_SERVER[$key] = $value;
 }
 
+@ini_set('expose_php', '0');
+if (function_exists('header_remove')) {
+    @header_remove('X-Powered-By');
+}
+
 require __DIR__.'/../public/index.php';

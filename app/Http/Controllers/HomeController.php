@@ -25,7 +25,7 @@ class HomeController extends Controller
             'phone_display' => '0813-6795-4763',
             'whatsapp_url' => 'https://wa.me/6281367954763',
             'instagram_url' => null,
-            'facebook_url' => 'https://www.facebook.com/people/Screw-Bajaringan/61592764678930/?rdid=EwPFnQyK9f2PtBja&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19jEBCNSbC%2F',
+            'facebook_url' => 'https://www.facebook.com/people/Screw-Bajaringan/61592764678930/',
             'hours' => 'Senin – Sabtu: 08.00 – 17.00 WIB',
             'hours_sub' => 'Minggu & Hari Libur: Tutup / Hubungi via WhatsApp untuk Janji Temu',
             'maps_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.2185672159676!2d110.4593457!3d-6.9835157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708c9096181f33%3A0x6a0a037b5874249a!2sJl.%20Tlogo%20Mukti%20Raya%20No.925%2C%20Tlogosari%20Kulon%2C%20Kec.%20Pedurungan%2C%20Kota%20Semarang%2C%20Jawa%20Tengah%2050196!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid',
