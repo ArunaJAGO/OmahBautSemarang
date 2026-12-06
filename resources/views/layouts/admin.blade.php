@@ -121,42 +121,6 @@
                         <span>Review Pelanggan</span>
                     </a>
 
-                    <span class="px-3 pt-4 text-[10px] font-bold uppercase tracking-widest text-stone-500 block mb-2">
-                        Akuntansi &amp; Kasir
-                    </span>
-
-                    <a href="{{ route('admin.accounting.stock-ins.index') }}"
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('admin.accounting.stock-ins.*') ? 'bg-maroon text-white shadow-sm' : 'text-stone-300 hover:bg-stone-800 hover:text-white' }}">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                        </svg>
-                        <span>Stok Masuk</span>
-                    </a>
-
-                    <a href="{{ route('admin.accounting.sales.index') }}"
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('admin.accounting.sales.*') ? 'bg-maroon text-white shadow-sm' : 'text-stone-300 hover:bg-stone-800 hover:text-white' }}">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
-                        </svg>
-                        <span>Penjualan &amp; Kwitansi</span>
-                    </a>
-
-                    <a href="{{ route('admin.accounting.expenses.index') }}"
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('admin.accounting.expenses.*') ? 'bg-maroon text-white shadow-sm' : 'text-stone-300 hover:bg-stone-800 hover:text-white' }}">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                        <span>Biaya Operasional</span>
-                    </a>
-
-                    <a href="{{ route('admin.accounting.reports.index') }}"
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('admin.accounting.reports.*') ? 'bg-maroon text-white shadow-sm' : 'text-stone-300 hover:bg-stone-800 hover:text-white' }}">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                        </svg>
-                        <span>Laporan Keuangan</span>
-                    </a>
-
                     <a href="{{ route('home') }}"
                        target="_blank"
                        rel="noopener noreferrer"

@@ -64,7 +64,6 @@
                         <th class="px-4 py-3.5">Produk &amp; Merek</th>
                         <th class="px-4 py-3.5">Kategori</th>
                         <th class="px-4 py-3.5 hidden xl:table-cell">Spesifikasi</th>
-                        <th class="px-4 py-3.5 text-right whitespace-nowrap">Stok</th>
                         <th class="px-4 py-3.5 text-right whitespace-nowrap">Modal Rata-Rata</th>
                         <th class="px-4 py-3.5 w-52">Status Stok</th>
                         <th class="px-4 py-3.5 text-right">Aksi</th>
@@ -130,10 +129,6 @@
                                 <div class="text-xs text-stone-500 truncate mt-0.5" title="{{ $product->packing }}">
                                     <strong>Kemasan:</strong> {{ $product->packing }}
                                 </div>
-                            </td>
-
-                            <td class="px-4 py-4 text-right whitespace-nowrap font-oswald text-lg font-bold {{ $product->current_stock <= 10 ? 'text-amber-600' : 'text-emerald-700' }} tabular-nums">
-                                {{ rtrim(rtrim(number_format($product->current_stock, 2, '.', ''), '0'), '.') ?: '0' }}
                             </td>
 
                             <td class="px-4 py-4 text-right whitespace-nowrap font-semibold text-charcoal tabular-nums">

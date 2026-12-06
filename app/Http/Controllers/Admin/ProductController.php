@@ -14,7 +14,7 @@ class ProductController extends Controller
 {
     public function index(): View
     {
-        $products = ObProduct::withCalculatedStock()->orderBy('sort_order')->orderBy('id')->get();
+        $products = ObProduct::orderBy('sort_order')->orderBy('id')->get();
         $summary = $this->buildSummary($products);
 
         return view('admin.products.index', compact('products', 'summary'));

@@ -1,13 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
-use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
-use App\Http\Controllers\Admin\SaleController;
-use App\Http\Controllers\Admin\StockInController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
@@ -40,28 +36,6 @@ Route::prefix('admin')->name('admin.')->middleware(['admin.noindex'])->group(fun
         Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
         Route::patch('/reviews/{review}/status', [AdminReviewController::class, 'updateStatus'])->name('reviews.update-status');
         Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
-
-        Route::prefix('accounting')->name('accounting.')->group(function () {
-            Route::get('/stock-ins', [StockInController::class, 'index'])->name('stock-ins.index');
-            Route::post('/stock-ins', [StockInController::class, 'store'])->name('stock-ins.store');
-            Route::patch('/stock-ins/{stockIn}', [StockInController::class, 'update'])->name('stock-ins.update');
-            Route::delete('/stock-ins/{stockIn}', [StockInController::class, 'destroy'])->name('stock-ins.destroy');
-
-            Route::get('/sales', [SaleController::class, 'index'])->name('sales.index');
-            Route::post('/sales', [SaleController::class, 'store'])->name('sales.store');
-            Route::patch('/sales/{sale}', [SaleController::class, 'update'])->name('sales.update');
-            Route::delete('/sales/{sale}', [SaleController::class, 'destroy'])->name('sales.destroy');
-            Route::get('/sales/{sale}/receipt', [SaleController::class, 'receipt'])->name('sales.receipt');
-            Route::get('/sales/{sale}/pdf', [SaleController::class, 'receiptPdf'])->name('sales.pdf');
-
-            Route::get('/expenses', [ExpenseController::class, 'index'])->name('expenses.index');
-            Route::post('/expenses', [ExpenseController::class, 'store'])->name('expenses.store');
-            Route::patch('/expenses/{expense}', [ExpenseController::class, 'update'])->name('expenses.update');
-            Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
-
-            Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-            Route::get('/reports/export', [ReportController::class, 'exportCsv'])->name('reports.export');
-        });
 
         Route::post('/session/ping', fn () => response()->json([
             'ok' => true,
