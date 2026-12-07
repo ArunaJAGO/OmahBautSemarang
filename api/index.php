@@ -34,6 +34,8 @@ foreach ([
     $_SERVER[$key] = $value;
 }
 
+@ini_set('display_errors', '0');
+@ini_set('display_startup_errors', '0');
 @ini_set('expose_php', '0');
 if (function_exists('header_remove')) {
     @header_remove('X-Powered-By');

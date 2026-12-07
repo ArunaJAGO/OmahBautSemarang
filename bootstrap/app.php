@@ -13,8 +13,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Vercel terminates HTTPS at its proxy; trust it so route()/asset() URLs stay https.
-        $middleware->trustProxies(at: '*');
+        // Vercel terminates HTTPS at its proxy; trust forwarded IP/proto/port (exclude X-Forwarded-Host).
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR
+                | Request::HEADER_X_FORWARDED_PROTO
+                | Request::HEADER_X_FORWARDED_PORT,
+        );
 
         $middleware->append(AdminNoIndex::class);
 

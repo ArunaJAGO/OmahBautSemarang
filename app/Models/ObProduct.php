@@ -31,6 +31,10 @@ class ObProduct extends Model
         'sort_order',
     ];
 
+    protected $hidden = [
+        'avg_cost_price',
+    ];
+
     protected function casts(): array
     {
         return [

@@ -39,8 +39,9 @@
     <!-- Tailwind CSS (Built Static Stylesheet) -->
     <link rel="stylesheet" href="/css/app.css">
 
-    <!-- Alpine.js (CDN) -->
+    <!-- Alpine.js (CDN) & Site UI Script -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="/js/site.js"></script>
 
     <style>
         [x-cloak] { display: none !important; }
@@ -592,7 +593,7 @@
 
     <!-- Lightbox gambar produk -->
     <div x-data="{ src: null, alt: '' }"
-         @lg-zoom.window="src = $event.detail.src; alt = $event.detail.alt"
+         @lg-zoom.window="src = (typeof $event.detail.src === 'string' && (($event.detail.src.startsWith('/') && !$event.detail.src.startsWith('//')) || $event.detail.src.startsWith('https://'))) ? $event.detail.src : null; alt = $event.detail.alt || ''"
          @keydown.escape.window="src = null">
         <div x-cloak x-show="src"
              x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
@@ -626,108 +627,5 @@
         </svg>
         <span class="text-sm font-semibold" x-text="toastMessage"></span>
     </div>
-
-
-    <script>
-        (function () {
-            var links = Array.prototype.slice.call(document.querySelectorAll('.lg-nav-link'));
-            var sections = links.map(function (a) {
-                var id = a.getAttribute('href');
-                return { link: a, el: id ? document.querySelector(id) : null };
-            }).filter(function (item) { return !!item.el; });
-
-            function updateActiveNav() {
-                if (!sections.length) return;
-                var current = sections[0];
-                var offset = 180;
-                for (var i = 0; i < sections.length; i++) {
-                    if (sections[i].el.getBoundingClientRect().top <= offset) {
-                        current = sections[i];
-                    }
-                }
-                links.forEach(function (l) { l.classList.remove('is-active'); });
-                current.link.classList.add('is-active');
-                if (window.lgPlaceInk) window.lgPlaceInk();
-            }
-
-            window.addEventListener('scroll', updateActiveNav, { passive: true });
-            window.addEventListener('resize', updateActiveNav, { passive: true });
-            window.addEventListener('hashchange', function () { setTimeout(updateActiveNav, 50); });
-            window.addEventListener('load', updateActiveNav);
-            updateActiveNav();
-        })();
-    </script>
-
-    <script>
-        (function () {
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            /* 1. Kilau cahaya mengikuti kursor */
-            document.addEventListener('pointermove', function (e) {
-                var el = e.target.closest && e.target.closest('#lg-navbar');
-                if (!el) return;
-                var r = el.getBoundingClientRect();
-                el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-                el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-
-            /* 2. Indikator menu meluncur seperti tetesan */
-            var nav = document.querySelector('.lg-nav');
-            var ink = nav && nav.querySelector('.lg-nav-ink');
-            var links = nav ? nav.querySelectorAll('.lg-nav-link') : [];
-            function moveTo(link) {
-                if (!link || !ink) return;
-                ink.style.left = link.offsetLeft + 'px';
-                ink.style.top = link.offsetTop + 'px';
-                ink.style.width = link.offsetWidth + 'px';
-                ink.style.height = link.offsetHeight + 'px';
-                ink.classList.add('is-ready');
-                if (!reduce) {
-                    ink.classList.remove('is-moving');
-                    void ink.offsetWidth;
-                    ink.classList.add('is-moving');
-                }
-            }
-            window.lgPlaceInk = function () {
-                var active = nav && nav.querySelector('.lg-nav-link.is-active');
-                if (active) moveTo(active); else if (ink) ink.classList.remove('is-ready');
-            };
-            links.forEach(function (l) {
-                l.addEventListener('mouseenter', function () { moveTo(l); });
-            });
-            if (nav) {
-                nav.addEventListener('mouseleave', window.lgPlaceInk);
-                window.addEventListener('resize', window.lgPlaceInk);
-                window.addEventListener('load', window.lgPlaceInk);
-            }
-
-            /* 3. Navbar & tombol Chat Langsung menyesuaikan saat scroll */
-            var bar = document.getElementById('lg-navbar');
-            var floatingWa = document.getElementById('lg-floating-wa');
-            var floatingWaLink = floatingWa ? floatingWa.querySelector('a') : null;
-            var beranda = document.getElementById('beranda');
-            function onScroll() {
-                if (bar) bar.classList.toggle('lg-scrolled', window.scrollY > 24);
-                if (floatingWa) {
-                    var show = true;
-                    if (beranda) {
-                        var rect = beranda.getBoundingClientRect();
-                        var threshold = Math.min(window.innerHeight * 0.45, 360);
-                        show = window.scrollY > 40 && rect.bottom <= threshold;
-                    }
-                    floatingWa.classList.toggle('opacity-0', !show);
-                    floatingWa.classList.toggle('translate-y-4', !show);
-                    floatingWa.classList.toggle('pointer-events-none', !show);
-                    floatingWa.classList.toggle('opacity-100', show);
-                    floatingWa.classList.toggle('translate-y-0', show);
-                    floatingWa.setAttribute('aria-hidden', show ? 'false' : 'true');
-                    if (floatingWaLink) floatingWaLink.tabIndex = show ? 0 : -1;
-                }
-            }
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', onScroll, { passive: true });
-            onScroll();
-        })();
-    </script>
 </body>
 </html>

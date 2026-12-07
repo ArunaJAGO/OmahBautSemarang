@@ -25,7 +25,7 @@ class GalleryController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'caption' => ['nullable', 'string', 'max:500'],
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp', 'max:5120'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_visible' => ['nullable', 'boolean'],
         ], [
@@ -47,8 +47,10 @@ class GalleryController extends Controller
         try {
             $path = Storage::disk($disk)->putFile('gallery', $request->file('image'), 'public');
         } catch (Throwable $e) {
+            report($e);
+
             return back()->withErrors([
-                'image' => 'Gagal mengunggah gambar ke cloud storage ('.$disk.'): '.$e->getMessage(),
+                'image' => 'Gagal mengunggah gambar ke penyimpanan cloud. Silakan coba kembali beberapa saat lagi.',
             ])->withInput();
         }
 

@@ -880,7 +880,7 @@
                 @foreach($galleryItems as $item)
                     <div class="bg-stone-50 rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md hover:border-maroon/50 transition-all group flex flex-col">
                         <button type="button"
-                                @click="$dispatch('lg-zoom', { src: '{{ $item->image_url }}', alt: @js($item->alt_text) })"
+                                @click="$dispatch('lg-zoom', { src: @js($item->image_url), alt: @js($item->alt_text) })"
                                 class="group/img relative block w-full aspect-[4/3] overflow-hidden bg-stone-200 focus:outline-none focus:ring-2 focus:ring-maroon"
                                 aria-label="Perbesar foto {{ $item->title }}">
                             <img src="{{ $item->image_url }}"

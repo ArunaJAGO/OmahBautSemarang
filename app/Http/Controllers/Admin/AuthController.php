@@ -31,7 +31,8 @@ class AuthController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        $throttleKey = Str::transliterate(Str::lower($credentials['email']).'|'.$request->ip());
+        $clientIp = $this->resolveClientIp($request);
+        $throttleKey = Str::transliterate(Str::lower($credentials['email']).'|'.$clientIp);
 
         if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_ATTEMPTS)) {
             $seconds = RateLimiter::availableIn($throttleKey);
@@ -68,5 +69,21 @@ class AuthController extends Controller
         return redirect()
             ->route('admin.login')
             ->with('status', 'Anda berhasil keluar dari panel admin.');
+    }
+
+    private function resolveClientIp(Request $request): string
+    {
+        foreach (['HTTP_X_VERCEL_FORWARDED_FOR', 'HTTP_X_REAL_IP'] as $header) {
+            $raw = (string) $request->server($header, '');
+            if ($raw !== '') {
+                $parts = array_map('trim', explode(',', $raw));
+                $candidate = (string) end($parts);
+                if (filter_var($candidate, FILTER_VALIDATE_IP) !== false) {
+                    return $candidate;
+                }
+            }
+        }
+
+        return (string) $request->ip();
     }
 }

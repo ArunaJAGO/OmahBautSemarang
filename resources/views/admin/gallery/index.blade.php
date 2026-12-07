@@ -166,7 +166,7 @@
                                 <td class="px-4 py-3 text-right">
                                     <form method="POST"
                                           action="{{ route('admin.gallery.destroy', $item) }}"
-                                          onsubmit="return confirm('Hapus foto galeri ini dari cloud storage dan database?')">
+                                          data-confirm="Hapus foto galeri ini dari cloud storage dan database?">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"

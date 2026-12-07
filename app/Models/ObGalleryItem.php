@@ -40,7 +40,12 @@ class ObGalleryItem extends Model
     {
         $path = (string) $this->image_path;
 
-        if ($path === '' || str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+        if (
+            $path === ''
+            || str_starts_with($path, 'https://')
+            || str_starts_with($path, 'http://')
+            || (str_starts_with($path, '/') && ! str_starts_with($path, '//'))
+        ) {
             return $path;
         }
 

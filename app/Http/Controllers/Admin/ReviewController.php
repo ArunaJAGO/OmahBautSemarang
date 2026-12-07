@@ -30,11 +30,11 @@ class ReviewController extends Controller
             $query->where('rating', (int) $filters['rating']);
         }
 
-        if ($filters['date_from'] !== '') {
+        if ($this->isValidIsoDate($filters['date_from'])) {
             $query->whereDate('reviewed_at', '>=', $filters['date_from']);
         }
 
-        if ($filters['date_to'] !== '') {
+        if ($this->isValidIsoDate($filters['date_to'])) {
             $query->whereDate('reviewed_at', '<=', $filters['date_to']);
         }
 
@@ -77,5 +77,16 @@ class ReviewController extends Controller
         $review->delete();
 
         return back()->with('status', "Review dari \"{$name}\" berhasil dihapus.");
+    }
+
+    private function isValidIsoDate(string $value): bool
+    {
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+            return false;
+        }
+
+        [$y, $m, $d] = array_map('intval', explode('-', $value));
+
+        return checkdate($m, $d, $y);
     }
 }
