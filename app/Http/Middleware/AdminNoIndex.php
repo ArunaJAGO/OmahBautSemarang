@@ -41,9 +41,9 @@ class AdminNoIndex
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
         $csp = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; "
-            ."script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net; "
-            ."style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            ."font-src 'self' https://fonts.gstatic.com data:; "
+            ."script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js; "
+            ."style-src 'self' 'unsafe-inline'; "
+            ."font-src 'self'; "
             ."img-src 'self' data: blob: https:; "
             ."frame-src 'self' https://www.google.com https://maps.google.com; "
             ."connect-src 'self'";
