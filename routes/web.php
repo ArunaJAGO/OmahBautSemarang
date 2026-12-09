@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\SystemLogController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
@@ -36,6 +37,11 @@ Route::prefix('admin')->name('admin.')->middleware(['admin.noindex'])->group(fun
         Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
         Route::patch('/reviews/{review}/status', [AdminReviewController::class, 'updateStatus'])->name('reviews.update-status');
         Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
+
+        Route::get('/system-logs', [SystemLogController::class, 'index'])->name('logs.index');
+        Route::get('/system-logs/report.json', [SystemLogController::class, 'reportJson'])->name('logs.json');
+        Route::post('/system-logs/simulate', [SystemLogController::class, 'simulate'])->name('logs.simulate');
+        Route::delete('/system-logs/clear', [SystemLogController::class, 'clear'])->name('logs.clear');
 
         Route::post('/session/ping', fn () => response()->json([
             'ok' => true,

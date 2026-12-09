@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\AdminNoIndex;
+use App\Http\Middleware\ErrorLoggingMiddleware;
+use App\Services\ErrorLogService;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,15 +24,21 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         $middleware->append(AdminNoIndex::class);
+        $middleware->append(ErrorLoggingMiddleware::class);
 
         $middleware->alias([
             'admin.noindex' => AdminNoIndex::class,
+            'error.log' => ErrorLoggingMiddleware::class,
         ]);
 
         $middleware->redirectGuestsTo(fn (Request $request) => route('admin.login'));
         $middleware->redirectUsersTo(fn (Request $request) => route('admin.products.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->reportable(function (\Throwable $e): void {
+            app(ErrorLogService::class)->captureException($e);
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

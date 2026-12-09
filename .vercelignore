@@ -13,3 +13,5 @@ phpunit.xml
 *.bak
 *.sql
 *.sqlite
+/docs
+DOKUMENTASI_UAS_*
