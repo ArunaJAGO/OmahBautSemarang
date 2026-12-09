@@ -6,6 +6,9 @@
     
     <!-- Primary SEO Meta Tags -->
     <title>Omah Baut Semarang | Toko Baut &amp; Fastener Baja Ringan Semarang</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <meta name="description" content="Toko baut &amp; fastener terlengkap di Pedurungan, Semarang. Sedia Screw NAGA &amp; FUJI, Dynabolt LHC, dan peredam panas atap. Grosir &amp; eceran: 0813-6795-4763.">
     <meta name="author" content="OMAH BAUT SEMARANG">
     <meta name="robots" content="index, follow">
